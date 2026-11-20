@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>3 · Salonski zid — Atelje Lumen (pregled izgleda)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Libre+Caslon+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/okvir.css">
+<link rel="stylesheet" href="css/soba.css">
+<style>
+/* ===== Izgled 3: Salonski zid — muzejska postavka =====
+   Tamnozeleni zid, slike u raznim ramovima oko jedne velike u sredini, lampa obasja izabranu,
+   muzejski natpis sa cenom, crvena tačka kod prodate. Svaka zbirka je jedan „zid“.
+   Raspored se SLAŽE SAM iz mera slika (spec 6.2): glavna slika u sredini, ostale u dve kolone,
+   jednaki razmaci, sve u istoj razmeri. Na telefonu zid postaje niz slika jedna ispod druge. */
+.sz{--zelena:#22413a;font-family:"Libre Caslon Text",Georgia,serif;color:#efe7d6;min-height:100vh;
+  background:radial-gradient(ellipse 50% 60% at 32% 40%,rgba(255,236,190,.07),transparent 70%),repeating-linear-gradient(45deg,rgba(255,255,255,.028) 0 2px,transparent 2px 30px),repeating-linear-gradient(-45deg,rgba(255,255,255,.028) 0 2px,transparent 2px 30px),var(--zelena);
+  --d-bg:#f1ebdf;--d-ink:#23201b;--d-acc:#22413a;--d-font:"Libre Caslon Text",Georgia,serif}
+.disp,.dlg h2{font-family:"Libre Caslon Display",Georgia,serif;font-weight:400}
+/* ---------- računar: ceo zid na jednom ekranu ---------- */
+.zo{container-type:inline-size}
+.zid{position:relative;height:56.25cqw;overflow:hidden}
+.zid-h{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:baseline;padding:1.8cqw 3cqw 0;font-size:max(12px,1.15cqw);z-index:3}
+.zid-h .logo{font-family:"Libre Caslon Display",serif;font-size:max(20px,2.4cqw);letter-spacing:.02em}
+.zid-h .ime-zida{font-family:"Libre Caslon Display",serif;font-size:max(16px,1.7cqw);font-style:italic}
+.zid-h nav{display:flex;gap:2.2cqw;color:#d6ccb6}
+/* mesingana šina za kačenje, kanapi, lamperija pri dnu */
+.sina{position:absolute;left:0;right:0;top:7cqw;height:.4cqw;background:linear-gradient(180deg,#d9bb72,#8a6c2c);box-shadow:0 .2cqw .3cqw rgba(0,0,0,.35)}
+.kanap{position:absolute;top:7.3cqw;width:.12cqw;background:rgba(226,204,150,.55)}
+.lamperija{position:absolute;left:0;right:0;bottom:0;height:6.2cqw;background:#1a312b;border-top:.3cqw solid #8a6c2c}
+/* ram = dugme (radi i tastatura); neizabrane slike su malo zatamnjene da izabrana „svetli“ */
+.fr{position:absolute;padding:.7cqw;border:0;cursor:pointer;box-shadow:0 .9cqw 1.6cqw rgba(0,0,0,.45);filter:brightness(.7) saturate(.88);transition:filter .4s ease}
+.fr img{display:block;width:100%;height:100%;object-fit:cover}
+.fr.on,.fr:hover,.fr:focus-visible{filter:none}
+.fr-gilt{background:linear-gradient(135deg,#d9b864,#9a7a2c 45%,#e6cc85 70%,#8f6f26)}
+.fr-black{background:#161514;padding:.5cqw}
+.fr-wood{background:linear-gradient(135deg,#6b4a2f,#4a311d 60%,#6e4b2f);padding:.55cqw}
+.fr-white{background:#ece6da;padding:1.2cqw;outline:.3cqw solid #2a2826}
+.fr.prodato::after{content:"";position:absolute;right:-1.3cqw;bottom:0;width:.8cqw;height:.8cqw;border-radius:50%;background:#d1121f;box-shadow:0 0 0 .12cqw #efe7d6}
+.lampa{position:absolute;height:.7cqw;background:linear-gradient(180deg,#e5c77e,#8a6c2c);border-radius:.35cqw;transition:all .4s ease;pointer-events:none;z-index:2}
+.lampa::after{content:"";position:absolute;left:-30%;right:-30%;top:.5cqw;height:14cqw;background:radial-gradient(ellipse 50% 80% at 50% 0,rgba(255,240,200,.28),transparent 70%)}
+.plocica{position:absolute;left:64cqw;top:10.5cqw;width:32.5cqw;background:#f1ebdf;color:#23201b;padding:2.2cqw 2.4cqw;box-shadow:0 .8cqw 1.6cqw rgba(0,0,0,.35);z-index:3}
+.plocica h2{font-size:max(22px,3cqw);line-height:1.1;margin:0 0 1cqw}
+.plocica .meta{font-size:max(12px,1.2cqw);line-height:1.6;color:#4d463b;margin:0}
+.plocica .cena{font-size:max(18px,2cqw);margin:1.3cqw 0 0}
+.plocica .mala{font-size:max(11px,.95cqw);color:#6b6356;margin:1cqw 0 0}
+.plocica .prod{display:flex;gap:.6em;align-items:center;font-size:max(13px,1.2cqw);margin:1.3cqw 0 0}
+.dug{display:flex;gap:1cqw;flex-wrap:wrap;margin-top:1.3cqw}
+.dug button{font:inherit;font-size:max(12px,1.1cqw);padding:.9cqw 1.8cqw;border:0;cursor:pointer;background:var(--zelena);color:#f1ebdf}
+.dug button.sek{background:none;color:#23201b;border:1px solid #8b8070}
+.tacka{display:inline-block;width:.8em;height:.8em;border-radius:50%;background:#c1121f;flex:none}
+.beleska{position:absolute;left:64cqw;top:40cqw;width:32.5cqw;font-size:max(11px,1.05cqw);line-height:1.55;color:#d6ccb6;z-index:3}
+.zidovi{display:flex;flex-wrap:wrap;gap:.5cqw 1.6cqw;margin-top:1cqw}
+.zidovi button{font-family:"Libre Caslon Display",serif;font-size:max(13px,1.35cqw);color:#efe7d6;background:none;border:0;border-bottom:.15cqw solid transparent;padding:0;cursor:pointer}
+.zidovi button[aria-pressed="true"]{border-bottom-color:#d9bb72}
+/* ---------- telefon: zid postaje niz ---------- */
+.telv{display:none}
+@media (max-width:760px){
+  .zo{display:none}
+  .telv{display:block}
+  .tel-h{display:flex;justify-content:space-between;align-items:baseline;padding:16px 16px 4px}
+  .tel-h .logo{font-family:"Libre Caslon Display",serif;font-size:26px}
+  .telv .ime-zida{font-family:"Libre Caslon Display",serif;font-style:italic;font-size:21px;padding:0 16px;margin:6px 0 10px}
+  .tel-zidovi{display:flex;gap:8px;overflow-x:auto;padding:0 16px 14px}
+  .tel-zidovi button{font:inherit;font-size:13px;white-space:nowrap;color:#efe7d6;background:none;border:1px solid #8a6c2c;padding:7px 12px;cursor:pointer}
+  .tel-zidovi button[aria-pressed="true"]{background:#d9bb72;color:#1a312b;border-color:#d9bb72}
+  .niz{list-style:none;margin:0;padding:8px 0 30px;display:flex;flex-direction:column;align-items:center;gap:30px}
+  .niz li{width:100%;display:flex;flex-direction:column;align-items:center}
+  .niz .fr{position:relative;filter:none;padding:7px}
+  .niz .fr-white{padding:12px}
+  .niz .fr.prodato::after{right:-14px;width:9px;height:9px}
+  .niz .plocica{position:static;width:calc(100% - 64px);margin-top:14px;padding:14px 16px;box-shadow:0 6px 14px rgba(0,0,0,.3)}
+  .niz .plocica h2{font-size:21px}
+  .niz .plocica .meta{font-size:13px}
+  .niz .plocica .cena{font-size:18px;margin-top:8px}
+}
+.foot{display:flex;flex-wrap:wrap;gap:1rem 2.5rem;justify-content:space-between;padding:2rem clamp(1rem,3vw,3rem);background:#1a312b;color:#d6ccb6;font-size:.9rem;border-top:3px solid #8a6c2c}
+.foot a{color:#efe7d6}
+</style>
+</head>
+<body>
+<div class="demo-traka">
+  <a href="index.html">← Svi<span class="dugo"> izgledi</span></a>
+  <span class="ime"><b>3/5</b> Salonski zid</span>
+  <a class="tel" href="telefon.html?p=3">Prikaz za telefon</a>
+  <a href="2-izlozbeni-zid.html" title="Prethodni izgled">‹</a>
+  <a href="4-becka-secesija.html" title="Sledeći izgled">›</a>
+</div>
+
+<div class="sz" data-tema>
+  <div class="zo"><div class="zid" id="zid">
+    <div class="zid-h"><span class="logo">Lumen</span><span class="ime-zida" id="ime-zida"></span><nav><span>Zbirka</span><span>Atelje</span><span>Korpa (0)</span></nav></div>
+    <div class="sina"></div><div class="lamperija"></div>
+    <div id="postavka"></div>
+    <div class="lampa" id="lampa"></div>
+    <div class="plocica" id="plocica"></div>
+    <div class="beleska"><span id="broj"></span> Crvena tačka pored rama znači da je slika prodata.<div class="zidovi" id="zidovi"></div></div>
+  </div></div>
+  <div class="telv">
+    <div class="tel-h"><span class="logo">Lumen</span><span>Korpa (0)</span></div>
+    <p class="ime-zida" id="ime-zida-t"></p>
+    <div class="tel-zidovi" id="tel-zidovi"></div>
+    <ul class="niz" id="niz"></ul>
+  </div>
+  <footer class="foot"><span>Lumen · atelje u Beču</span><span><a href="#">Impressum</a> · <a href="#">Uslovi prodaje</a> · <a href="#">Privatnost</a></span></footer>
+</div>
+<p class="demo-napomena">Pregled izgleda. <b>Atelje Lumen i slike su izmišljeni</b> (slike je nacrtao program), cene su primer. Kupovina i admin rade u živoj verziji.</p>
+
+<script src="js/podaci.js"></script>
+<script src="js/zajednicko.js"></script>
+<script>
+(function () {
+  var zbirke = Z.G.zbirke, zid = 0, izabrana = 0, slike = [], mesta = [];
+  var REDNI = ['prvi', 'drugi', 'treći', 'četvrti', 'peti'];
+  var RAMOVI = ['black', 'wood', 'white', 'gilt', 'black'];
+
+  /** Ram: glavna slika u zlatnom, slika sa hrastovim ramom u drvenom, ostale redom iz liste (raznovrsno, kao u salonu). */
+  function ram(s, i) { return s.glavnaZida ? 'gilt' : (s.ram && /hrast|drv/i.test(s.ram) ? 'wood' : RAMOVI[i % RAMOVI.length]); }
+  function rasporedi(z) {
+    var sve = Z.uZbirci(z.slug), glavna = sve.filter(function (s) { return s.glavnaZida; })[0] || sve[0];
+    return [glavna].concat(sve.filter(function (s) { return s !== glavna; }));
+  }
+
+  /* SLAGANJE ZIDA (računar): tri kolone (leva 16, srednja 22, desna 16 cqw, razmak 2,4), sve oko iste srednje
+     linije. Jedna razmera (cqw po cm) za sve slike, najveća pri kojoj sve staje: prave međusobne veličine. */
+  function slozi() {
+    var KOL = [{ x: 3, w: 16, s: [] }, { x: 21.4, w: 22, s: [] }, { x: 45.8, w: 16, s: [] }];
+    var GORE = 11, DOLE = 46.5, SRED = (GORE + DOLE) / 2, RAZ = 2.6, OKVIR = 1.6;
+    KOL[1].s.push(0);
+    for (var i = 1; i < slike.length; i++) KOL[i % 2 ? 0 : 2].s.push(i);   // naizmenično levo / desno
+    var k = 1;
+    KOL.forEach(function (kol) {
+      var maxW = Math.max.apply(null, kol.s.map(function (j) { return slike[j].sirina; }));
+      var sumH = kol.s.reduce(function (a, j) { return a + slike[j].visina; }, 0);
+      k = Math.min(k, (kol.w - OKVIR) / maxW, (DOLE - GORE - RAZ * (kol.s.length - 1) - OKVIR * kol.s.length) / sumH);
+    });
+    mesta = [];
+    KOL.forEach(function (kol) {
+      var visine = kol.s.map(function (j) { return slike[j].visina * k + OKVIR; });
+      var y = SRED - (visine.reduce(function (a, b) { return a + b; }, 0) + RAZ * (kol.s.length - 1)) / 2;
+      kol.s.forEach(function (j, n) {
+        var w = slike[j].sirina * k + OKVIR;
+        mesta[j] = { x: kol.x + (kol.w - w) / 2, y: y, w: w, h: visine[n], kanap: n === 0 };
+        y += visine[n] + RAZ;
+      });
+    });
+  }
+
+  function crtajZid() {
+    slike = rasporedi(zbirke[zid]); izabrana = 0; slozi();
+    var html = '';
+    slike.forEach(function (s, i) {
+      var m = mesta[i];
+      if (m.kanap) html += '<div class="kanap" style="left:' + (m.x + m.w / 2) + 'cqw;height:' + (m.y - 7.3) + 'cqw"></div>';
+      html += '<button type="button" class="fr fr-' + ram(s, i) + (s.prodato ? ' prodato' : '') + '" data-i="' + i + '" aria-label="' + s.naziv + (s.prodato ? ', prodato' : '') +
+        '" style="left:' + m.x + 'cqw;top:' + m.y + 'cqw;width:' + m.w + 'cqw;height:' + m.h + 'cqw"><img src="' + Z.foto(s, 'v') + '" alt=""></button>';
+    });
+    document.getElementById('postavka').innerHTML = html;
+    document.querySelectorAll('#postavka .fr').forEach(function (b) { b.onclick = function () { izaberi(+b.dataset.i); }; });
+    var dost = slike.filter(function (s) { return !s.prodato; }).length;
+    document.getElementById('ime-zida').textContent = 'Zid ' + REDNI[zid] + ': ' + zbirke[zid].naziv;
+    document.getElementById('broj').textContent = 'Na ovom zidu je ' + slike.length + ' slika, ' + dost + ' dostupno.';
+    document.querySelectorAll('#zidovi button').forEach(function (b, i) { b.setAttribute('aria-pressed', i === zid); });
+    // na početku je osvetljena prva DOSTUPNA slika (glavna ako je dostupna), da se odmah vidi cena i „Kupi“
+    var prva = 0; while (prva < slike.length - 1 && slike[prva].prodato) prva++;
+    izaberi(prva);
+    crtajTel();
+  }
+
+  function plocica(s) {
+    return '<h2>' + s.naziv + '</h2><p class="meta"><i>' + s.tehnika + '</i>, ' + s.godina + '.<br>' + Z.mere(s) + (s.ram ? ', ' + s.ram.toLowerCase() : '') + '</p>' +
+      (s.prodato ? '<p class="prod"><span class="tacka"></span>Prodato. Slična slika može da se naruči.</p>'
+                 : '<p class="cena">' + Z.cena(s.cena) + '</p>') +
+      '<div class="dug">' + (s.prodato ? '' : '<button type="button" data-a="kupi">Kupi sliku</button>') + '<button type="button" class="sek" data-a="soba">Pogledaj u sobi</button></div>' +
+      '<p class="mala">Cena sa PDV-om. Uz sliku stiže sertifikat autentičnosti.</p>';
+  }
+  function izaberi(i) {
+    izabrana = i;
+    var s = slike[i], m = mesta[i];
+    document.querySelectorAll('#postavka .fr').forEach(function (b, j) { b.classList.toggle('on', j === i); b.setAttribute('aria-pressed', j === i); });
+    var l = document.getElementById('lampa');
+    l.style.left = (m.x + m.w * 0.2) + 'cqw'; l.style.width = (m.w * 0.6) + 'cqw'; l.style.top = (m.y - 1.3) + 'cqw';
+    var p = document.getElementById('plocica'); p.innerHTML = plocica(s);
+    p.querySelectorAll('button').forEach(function (b) { b.onclick = function () { Z.otvoriSliku(s, { uSobi: b.dataset.a === 'soba' }); }; });
+  }
+
+  /* TELEFON: isti zid kao niz; jedna razmera za ceo zid, pa se i ovde vidi koja je slika veća. */
+  function crtajTel() {
+    var k = Math.min.apply(null, slike.map(function (s) { return Math.min(76 / s.sirina, 80 / s.visina); }));
+    document.getElementById('ime-zida-t').textContent = 'Zid ' + REDNI[zid] + ': ' + zbirke[zid].naziv;
+    document.getElementById('niz').innerHTML = slike.map(function (s, i) {
+      return '<li><button type="button" class="fr fr-' + ram(s, i) + (s.prodato ? ' prodato' : '') + '" data-i="' + i + '" aria-label="' + s.naziv + '" style="width:' + s.sirina * k + 'vw;height:' + s.visina * k + 'vw"><img src="' + Z.foto(s, 'v') + '" alt="" loading="lazy"></button>' +
+        '<div class="plocica">' + plocica(s) + '</div></li>';
+    }).join('');
+    document.querySelectorAll('#niz li').forEach(function (li, i) {
+      li.querySelectorAll('button').forEach(function (b) { b.onclick = function () { Z.otvoriSliku(slike[i], { uSobi: b.dataset.a === 'soba' }); }; });
+    });
+    document.querySelectorAll('#tel-zidovi button').forEach(function (b, i) { b.setAttribute('aria-pressed', i === zid); });
+  }
+
+  var dugmad = zbirke.map(function (z, i) { return '<button type="button">Zid ' + (i + 1) + '</button>'; }).join('');
+  document.getElementById('zidovi').innerHTML = dugmad;
+  document.getElementById('tel-zidovi').innerHTML = zbirke.map(function (z, i) { return '<button type="button">' + (i + 1) + ' · ' + z.naziv + '</button>'; }).join('');
+  ['zidovi', 'tel-zidovi'].forEach(function (id) {
+    document.querySelectorAll('#' + id + ' button').forEach(function (b, i) { b.onclick = function () { zid = i; crtajZid(); }; });
+  });
+  crtajZid();
+})();
+</script>
+</body>
+</html>

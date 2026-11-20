@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>5 · Paleta — Atelje Lumen (pregled izgleda)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/okvir.css">
+<link rel="stylesheet" href="css/soba.css">
+<style>
+/* ===== Izgled 5: Paleta — ceo sajt uzima boje izabrane slike =====
+   Pozadina i slova se RAČUNAJU iz boja koje je sajt sam izvukao iz fotografije (u adminu ih naručilac može ispraviti).
+   Tekst uvek ima kontrast bar 4,5 : 1; kod sivih i tamnih slika sajt prelazi na neutralnu temu sa jednim
+   akcentom iz slike (spec 6.2). „Pronađi po boji“: klik na boju pokazuje slike u kojima te boje ima najviše. */
+.pa{--bg:#f6c9a0;--ink:#264653;--akc:#e76f51;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,sans-serif;min-height:100vh;transition:background-color .6s ease,color .6s ease;
+  --d-bg:var(--bg);--d-ink:var(--ink);--d-acc:var(--ink);--d-font:"Bricolage Grotesque",system-ui,sans-serif}
+.dlg h2{font-weight:800;letter-spacing:-.02em}
+.hdr{display:flex;justify-content:space-between;align-items:center;padding:22px clamp(16px,4vw,56px);font-size:16px}
+.hdr .logo{font-weight:800;font-size:28px;letter-spacing:-.03em}
+.hdr nav{display:flex;gap:28px}
+.hdr nav a{color:inherit;text-decoration:none}
+.meni{display:none;font:inherit;color:inherit;background:none;border:2px solid currentColor;border-radius:99px;width:42px;height:42px;font-size:18px}
+.glavno{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,72px);padding:10px clamp(16px,4vw,56px) 40px;align-items:center}
+.pozornica{height:min(44vw,600px);display:flex;align-items:center;justify-content:center}
+.slika{border:0;padding:0;cursor:pointer;background:none;box-shadow:0 24px 48px rgba(0,0,0,.28);transition:width .4s ease,height .4s ease}
+.slika img{display:block;width:100%;height:100%;object-fit:cover}
+h1{font-weight:800;font-size:clamp(46px,6.2vw,96px);line-height:.92;letter-spacing:-.035em;margin:0 0 20px}
+.meta{font-size:19px;line-height:1.45;opacity:.85;margin:0}
+.red{display:flex;align-items:center;gap:22px;margin-top:22px;flex-wrap:wrap}
+.cena{font-size:32px;font-weight:600;letter-spacing:-.02em}
+.kupi{background:var(--ink);color:var(--bg);font:600 16px inherit;font-family:inherit;padding:13px 28px;border-radius:99px;border:0;cursor:pointer;transition:background-color .6s,color .6s}
+.uzorci{display:flex;align-items:center;gap:10px;margin-top:26px;font-size:15px;flex-wrap:wrap}
+.uzorci button{width:34px;height:34px;border-radius:50%;border:0;cursor:pointer;box-shadow:0 0 0 2px rgba(0,0,0,.12),inset 0 0 0 2px rgba(255,255,255,.25)}
+.uzorci button:hover{transform:scale(1.12)}
+.uzorci span{margin-left:6px;border-bottom:2px solid var(--akc)}
+.tacka{display:inline-block;width:.6em;height:.6em;border-radius:50%;background:#c1121f;margin-right:.35em}
+.druge{padding:0 clamp(16px,4vw,56px) 36px}
+.druge p,.trazi h2{font-size:15px;opacity:.8;margin:0 0 12px;font-weight:600}
+.niz{display:flex;gap:12px;overflow-x:auto;padding:6px 4px 12px}
+.niz button{flex:none;width:86px;height:86px;display:flex;align-items:center;justify-content:center;border-radius:10px;border:0;cursor:pointer;box-shadow:0 0 0 2px rgba(0,0,0,.1)}
+.niz button[aria-pressed="true"]{box-shadow:0 0 0 4px var(--ink)}
+.niz img{display:block;box-shadow:0 3px 6px rgba(0,0,0,.25)}
+/* Pronađi po boji */
+.trazi{padding:34px clamp(16px,4vw,56px) 50px;border-top:2px solid color-mix(in srgb,var(--ink) 25%,transparent)}
+.trazi h2{font-size:28px;font-weight:800;opacity:1;letter-spacing:-.02em;margin-bottom:6px}
+.trazi .pod{opacity:.8;margin:0 0 18px}
+.krugovi{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.krugovi button{width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;box-shadow:0 0 0 2px rgba(0,0,0,.12)}
+.krugovi button[aria-pressed="true"]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--ink)}
+.rez{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:22px;align-items:end}
+.rez button{display:block;width:100%;border:0;padding:0;background:none;cursor:pointer;color:inherit;text-align:left;font:inherit}
+.rez img{display:block;width:100%;box-shadow:0 8px 18px rgba(0,0,0,.22)}
+.rez b{display:block;margin-top:8px;font-size:16px}
+.rez small{opacity:.8}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:22px clamp(16px,4vw,56px);font-size:14px;opacity:.85}
+@media (max-width:760px){
+  .hdr{padding:16px}
+  .hdr nav{display:none}
+  .meni{display:block}
+  .glavno{grid-template-columns:1fr;gap:22px;padding:4px 16px 26px}
+  .pozornica{height:86vw}
+  .meta{font-size:16px}
+  .cena{font-size:26px}
+  .druge{padding:0 16px 26px}
+  .niz button{width:72px;height:72px}
+  .trazi{padding:26px 16px 36px}
+  .rez{grid-template-columns:1fr 1fr;gap:16px}
+}
+@media (prefers-reduced-motion:reduce){.pa,.slika,.kupi{transition:none}}
+</style>
+</head>
+<body>
+<div class="demo-traka">
+  <a href="index.html">← Svi<span class="dugo"> izgledi</span></a>
+  <span class="ime"><b>5/5</b> Paleta</span>
+  <a class="tel" href="telefon.html?p=5">Prikaz za telefon</a>
+  <a href="4-becka-secesija.html" title="Prethodni izgled">‹</a>
+  <a href="1-becki-stan.html" title="Sledeći izgled (prvi)">›</a>
+</div>
+
+<div class="pa" id="pa" data-tema>
+  <header class="hdr"><span class="logo">lumen</span><nav><a href="#">Slike</a><a href="#trazi">Pronađi po boji</a><a href="#">Atelje</a><a href="#">Korpa (0)</a></nav><button class="meni" aria-label="Meni">☰</button></header>
+  <section class="glavno">
+    <div class="pozornica"><button type="button" class="slika" id="slika"><img alt="" id="slika-img"></button></div>
+    <div aria-live="polite">
+      <h1 id="naziv"></h1>
+      <p class="meta" id="meta"></p>
+      <div class="red"><span class="cena" id="cena"></span><button type="button" class="kupi" id="kupi"></button></div>
+      <div class="uzorci" id="uzorci"></div>
+    </div>
+  </section>
+  <section class="druge"><p>Druge slike, svaka u svojim bojama</p><div class="niz" id="niz"></div></section>
+  <section class="trazi" id="trazi"><h2>Pronađi po boji</h2><p class="pod" id="trazi-pod">Izaberi boju, a sajt pokazuje slike u kojima te boje ima najviše.</p><div class="krugovi" id="krugovi"></div><div class="rez" id="rez"></div></section>
+  <footer class="foot"><span>lumen · atelje u Beču</span><span>Impressum · Uslovi prodaje · Privatnost</span></footer>
+</div>
+<p class="demo-napomena">Pregled izgleda. <b>Atelje Lumen i slike su izmišljeni</b> (slike je nacrtao program), cene su primer. Kupovina i admin rade u živoj verziji.</p>
+
+<script src="js/podaci.js"></script>
+<script src="js/zajednicko.js"></script>
+<script>
+(function () {
+  var sve = Z.G.slike, tren = 0, root = document.getElementById('pa');
+
+  /* TEMA iz boja slike. Boje su poređane po udelu (najveći prvi).
+     - siva slika (sve boje skoro bez hrome)  -> svetla neutralna tema + akcenat
+     - tamna slika (glavna boja vrlo tamna)   -> tamna neutralna tema + akcenat
+     - ostalo: pozadina = glavna boja posvetljena, slova = najtamnija boja slike, potamnjena dok kontrast ne bude >= 4,5 */
+  function tema(s) {
+    var b = s.boje.map(function (c) { return c[0]; });
+    var akc = b.slice().sort(function (x, y) { return Z.hroma(y) - Z.hroma(x); })[0];
+    if (b.every(function (c) { return Z.hroma(c) < 12; })) return { bg: '#efede8', ink: '#1d1d1f', akc: akc };
+    if (Z.svetlina(b[0]) < 0.05) return { bg: '#16171a', ink: '#f1efea', akc: akc };
+    var bg = Z.mesaj(b[0], '#ffffff', 0.35);
+    var ink = b.slice().sort(function (x, y) { return Z.svetlina(x) - Z.svetlina(y); })[0];
+    for (var i = 0; i < 12 && Z.kontrast(bg, ink) < 4.5; i++) ink = Z.mesaj(ink, '#000000', 0.18);
+    return { bg: bg, ink: ink, akc: akc };
+  }
+  var teme = sve.map(tema);
+
+  function prikazi(i) {
+    tren = i;
+    var s = sve[i], t = teme[i];
+    root.style.setProperty('--bg', t.bg); root.style.setProperty('--ink', t.ink); root.style.setProperty('--akc', t.akc);
+    // slika staje u kvadrat pozornice, odnos strana ostaje pravi
+    var poz = document.querySelector('.pozornica'), max = Math.min(poz.clientWidth, poz.clientHeight) * 0.92, k = max / Math.max(s.sirina, s.visina);
+    var el = document.getElementById('slika'); el.style.width = s.sirina * k + 'px'; el.style.height = s.visina * k + 'px';
+    document.getElementById('slika-img').src = Z.foto(s, 'v');
+    document.getElementById('slika-img').alt = s.naziv;
+    document.getElementById('naziv').textContent = s.naziv;
+    document.getElementById('meta').innerHTML = s.tehnika + ', ' + Z.mere(s) + '<br>Naslikano ' + s.godina + '. u Beču';
+    document.getElementById('cena').innerHTML = s.prodato ? '<span class="tacka"></span>Prodato' : Z.cena(s.cena);
+    document.getElementById('kupi').textContent = s.prodato ? 'Slične slike' : 'Kupi sliku';
+    document.getElementById('uzorci').innerHTML = s.boje.filter(function (c) { return c[1] >= 5; }).map(function (c) {
+      return '<button type="button" style="background:' + c[0] + '" title="' + c[0] + ' (' + c[1] + ' %)" aria-label="Slike u boji ' + c[0] + '" data-c="' + c[0] + '"></button>';
+    }).join('') + '<span>Pronađi slike u ovim bojama</span>';
+    document.querySelectorAll('#uzorci button').forEach(function (b) { b.onclick = function () { trazi(b.dataset.c, true); }; });
+    document.querySelectorAll('#niz button').forEach(function (b, j) { b.setAttribute('aria-pressed', j === i); });
+  }
+  document.getElementById('slika').onclick = function () { Z.otvoriSliku(sve[tren]); };
+  document.getElementById('kupi').onclick = function () {
+    if (sve[tren].prodato) trazi(sve[tren].boje[0][0], true); else Z.otvoriSliku(sve[tren]);
+  };
+
+  // sličice: svaka na svojoj boji pozadine, u pravom odnosu veličina (1 cm = 0,42 px)
+  document.getElementById('niz').innerHTML = sve.map(function (s, i) {
+    return '<button type="button" style="background:' + teme[i].bg + '" aria-label="' + s.naziv + '"><img src="' + Z.foto(s, 'm') + '" alt="" width="' +
+      Math.round(s.sirina * 0.42) + '" height="' + Math.round(s.visina * 0.42) + '" loading="lazy"></button>';
+  }).join('');
+  document.querySelectorAll('#niz button').forEach(function (b, i) { b.onclick = function () { prikazi(i); window.scrollTo({ top: 0, behavior: 'smooth' }); }; });
+
+  /* PRONAĐI PO BOJI: krugovi = glavne boje svih slika, bez skoro istih (razlika u CIELAB > 20).
+     Slika „ima boju“ ako joj je neka boja sa udelom >= 8 % blizu izabrane; poređane od najbliže. */
+  var krugovi = [];
+  sve.forEach(function (s) {
+    s.boje.slice(0, 2).forEach(function (c) {
+      if (krugovi.every(function (k) { return Z.deltaE(k, c[0]) > 20; })) krugovi.push(c[0]);
+    });
+  });
+  krugovi = krugovi.slice(0, 16);
+  document.getElementById('krugovi').innerHTML = krugovi.map(function (c) {
+    return '<button type="button" style="background:' + c + '" aria-label="Boja ' + c + '" data-c="' + c + '"></button>';
+  }).join('');
+  document.querySelectorAll('#krugovi button').forEach(function (b) { b.onclick = function () { trazi(b.dataset.c, false); }; });
+
+  function trazi(boja, skrol) {
+    var lista = sve.map(function (s, i) {
+      var d = Math.min.apply(null, s.boje.filter(function (c) { return c[1] >= 8; }).map(function (c) { return Z.deltaE(c[0], boja); }));
+      return { s: s, i: i, d: d };
+    }).sort(function (a, b) { return a.d - b.d; }).filter(function (x, n) { return x.d < 22 || n < 3; }).slice(0, 8);
+    document.querySelectorAll('#krugovi button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.c === boja); });
+    document.getElementById('trazi-pod').innerHTML = 'Slike u kojima ima boje <span style="display:inline-block;width:1em;height:1em;border-radius:50%;vertical-align:-.15em;background:' + boja + '"></span> (' + lista.length + '). Klik na sliku je prikazuje gore.';
+    document.getElementById('rez').innerHTML = lista.map(function (x) {
+      return '<button type="button" data-i="' + x.i + '"><img src="' + Z.foto(x.s, 'm') + '" alt="" loading="lazy"><b>' + x.s.naziv + '</b><small>' + Z.mere(x.s) + ' · ' + (x.s.prodato ? 'prodato' : Z.cena(x.s.cena)) + '</small></button>';
+    }).join('');
+    document.querySelectorAll('#rez button').forEach(function (b) { b.onclick = function () { prikazi(+b.dataset.i); window.scrollTo({ top: 0, behavior: 'smooth' }); }; });
+    if (skrol) document.getElementById('trazi').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  var poc = sve.map(function (s) { return s.slug; }).indexOf('goldener-herbst');
+  prikazi(poc < 0 ? 0 : poc);
+  trazi(krugovi[0], false);
+  window.addEventListener('resize', function () { prikazi(tren); });
+})();
+</script>
+</body>
+</html>

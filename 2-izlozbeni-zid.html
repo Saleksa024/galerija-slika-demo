@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>2 · Izložbeni zid — Atelje Lumen (pregled izgleda)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/okvir.css">
+<link rel="stylesheet" href="css/soba.css">
+<style>
+/* ===== Izgled 2: Izložbeni zid — šetnja kroz galeriju =====
+   Slike vise na zidu galerije pod reflektorima, u PRAVIM MEĐUSOBNIM VELIČINAMA (jedna razmera cm -> cqw),
+   sredina svake slike je 150 cm od poda (kao u muzejima), klupa je u istoj razmeri pa se vidi veličina.
+   Svaka zbirka je jedna „sala“. Na telefonu: jedna slika po ekranu, prevlačenje do sledeće. */
+.iz{font-family:Manrope,system-ui,sans-serif;color:#2e2a22;background:#e4ddcf;min-height:100vh;
+  --d-bg:#f6f2ea;--d-ink:#2b261e;--d-acc:#2e2a22;--d-font:Manrope,system-ui,sans-serif}
+.iz .serif,.dlg h2{font-family:"Cormorant Garamond",Georgia,serif}
+/* ---------- računar: ceo zid jedne sale ---------- */
+.zid-okvir{container-type:inline-size}
+.zid{position:relative;height:56.25cqw;min-height:520px;overflow:hidden;background:var(--reflektori),linear-gradient(180deg,#ebe5d9 0%,#d9d0be 82%)}
+.zid-h{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:2cqw 3.5cqw;font-size:max(13px,1.05cqw);color:#4a4337;z-index:2}
+.zid-h .logo{font-weight:700;letter-spacing:.12em}
+.zid-h .sala{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:max(18px,1.9cqw);color:#2e2a22}
+.zid-h nav{display:flex;gap:2cqw}
+.pod{position:absolute;left:0;right:0;bottom:0;height:17%;background:linear-gradient(180deg,rgba(0,0,0,.28),transparent 18%),repeating-linear-gradient(90deg,#8b6b4b 0 5.5%,#7c5e40 5.5% 11%,#86664a 11% 16%)}
+/* slika: bela ivica + tanka tamna linija = jednostavan galerijski ram */
+.zs{position:absolute;padding:0;border:max(3px,.4cqw) solid #f5f1e8;outline:max(1px,.15cqw) solid #3b3329;box-shadow:0 1.4cqw 2.4cqw rgba(40,30,15,.38),0 .2cqw .4cqw rgba(0,0,0,.25);cursor:pointer;background:#ccc;transition:transform .25s}
+.zs:hover,.zs:focus-visible{transform:translateY(-.3cqw)}
+.zs img{display:block;width:100%;height:100%;object-fit:cover}
+.natpis{position:absolute;background:#fbf9f4;padding:.7cqw .9cqw;font-size:max(11px,.9cqw);line-height:1.3;color:#2b261e;box-shadow:0 .2cqw .5cqw rgba(0,0,0,.15);width:max(120px,11cqw)}
+.natpis b{display:block;font-family:"Cormorant Garamond",serif;font-size:max(14px,1.25cqw);font-weight:600}
+.natpis span{display:block;color:#6b6355;font-size:max(10px,.8cqw)}
+.natpis .c{color:#2b261e;font-weight:700;margin-top:.3cqw}
+.tacka{display:inline-block;width:.7em;height:.7em;border-radius:50%;background:#c1121f;margin-right:.35em;vertical-align:-.05em}
+.klupa{position:absolute;background:#2b241c;border-radius:.3cqw;box-shadow:0 1cqw 1.4cqw rgba(0,0,0,.35)}
+.klupa::before,.klupa::after{content:"";position:absolute;top:100%;width:6%;height:var(--noge);background:#2b241c}
+.klupa::before{left:8%}.klupa::after{right:8%}
+.sale{position:absolute;right:3cqw;bottom:3.2cqw;display:flex;gap:1.6cqw;align-items:center;z-index:2;font-size:max(13px,1.1cqw)}
+.sale button{font:inherit;color:#f3ede2;background:rgba(30,24,16,.55);border:0;padding:.6cqw 1.2cqw;border-radius:99px;cursor:pointer}
+.sale button:hover{background:rgba(30,24,16,.8)}
+.sale .br{color:#f3ede2}
+.legenda{position:absolute;left:3.5cqw;bottom:3.4cqw;color:#efe6d6;font-size:max(12px,.95cqw);z-index:2}
+/* ---------- telefon: jedna slika po ekranu ---------- */
+.telv{display:none}
+@media (max-width:760px){
+  .zid-okvir{display:none}
+  .telv{display:block;container-type:inline-size}
+  .tel-h{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 6px;font-size:13px}
+  .tel-h .logo{font-weight:700;letter-spacing:.12em}
+  .telv .sala{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:24px;padding:0 16px 8px;margin:0}
+  .vrpca{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .vrpca::-webkit-scrollbar{display:none}
+  .slajd{flex:0 0 100%;scroll-snap-align:center;position:relative;height:125cqw;overflow:hidden;
+    background:radial-gradient(ellipse 34% 60% at 50% 0,rgba(255,248,228,.85),transparent 72%),linear-gradient(180deg,#ebe5d9 0%,#d9d0be 84%)}
+  .slajd .pod{height:13%}
+  .slajd .zs{border-width:3px}
+  .slajd .natpis{left:50%;transform:translateX(-50%);width:auto;min-width:60%;text-align:center;font-size:12px;padding:8px 12px}
+  .slajd .natpis b{font-size:17px}
+  .slajd .natpis span{font-size:11px}
+  .tel-nav{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;font-size:13px;color:#4a4337}
+  .tel-sale{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 18px}
+  .tel-sale button{font:inherit;font-size:13px;white-space:nowrap;border:1px solid #2e2a22;background:none;color:#2e2a22;border-radius:99px;padding:7px 14px;cursor:pointer}
+  .tel-sale button[aria-pressed="true"]{background:#2e2a22;color:#f3ede2}
+}
+.foot{display:flex;flex-wrap:wrap;gap:1rem 2.5rem;justify-content:space-between;padding:2rem clamp(1rem,3.5vw,3rem);background:#2b241c;color:#d8cfbd;font-size:.9rem}
+.foot a{color:#f3ede2}
+</style>
+</head>
+<body>
+<div class="demo-traka">
+  <a href="index.html">← Svi<span class="dugo"> izgledi</span></a>
+  <span class="ime"><b>2/5</b> Izložbeni zid</span>
+  <a class="tel" href="telefon.html?p=2">Prikaz za telefon</a>
+  <a href="1-becki-stan.html" title="Prethodni izgled">‹</a>
+  <a href="3-salonski-zid.html" title="Sledeći izgled">›</a>
+</div>
+
+<div class="iz" data-tema>
+  <!-- računar -->
+  <div class="zid-okvir"><div class="zid" id="zid">
+    <div class="zid-h"><span class="logo">ATELJE LUMEN</span><span class="sala" id="sala"></span><nav><span>Slike</span><span>Atelje</span><span>Korpa (0)</span></nav></div>
+    <div id="postavka"></div>
+    <div class="pod"></div>
+    <p class="legenda">Slike su u pravoj međusobnoj veličini. Klik na sliku je otvara.</p>
+    <div class="sale"><button type="button" id="pret">← Prethodna sala</button><span class="br" id="br"></span><button type="button" id="sled">Sledeća sala →</button></div>
+  </div></div>
+  <!-- telefon -->
+  <div class="telv">
+    <div class="tel-h"><span class="logo">ATELJE LUMEN</span><span>Korpa (0)</span></div>
+    <p class="sala" id="sala-t"></p>
+    <div class="vrpca" id="vrpca"></div>
+    <div class="tel-nav"><span id="poz"></span><span>prevuci za sledeću →</span></div>
+    <div class="tel-sale" id="tel-sale"></div>
+  </div>
+  <footer class="foot"><span>Atelje Lumen · Beč</span><span><a href="#">Impressum</a> · <a href="#">Uslovi prodaje</a> · <a href="#">Privatnost</a></span></footer>
+</div>
+<p class="demo-napomena">Pregled izgleda. <b>Atelje Lumen i slike su izmišljeni</b> (slike je nacrtao program), cene su primer. Kupovina i admin rade u živoj verziji.</p>
+
+<script src="js/podaci.js"></script>
+<script src="js/zajednicko.js"></script>
+<script>
+(function () {
+  var zbirke = Z.G.zbirke, sala = 0;
+  var ZID_H = 56.25, POD = ZID_H * 0.83;          // visina zida i gornja ivica poda (cqw od vrha)
+  var OCI_CM = 150, KLUPA = { w: 180, h: 45 };    // sredina slike 150 cm od poda; klupa 180 × 45 cm
+
+  function natpis(s) {
+    return '<b>' + s.naziv + '</b><span>' + s.tehnika + ' · ' + Z.mere(s) + '</span>' +
+      '<span class="c">' + (s.prodato ? '<span class="tacka"></span>Prodato' : Z.cena(s.cena)) + '</span>';
+  }
+
+  /* RAČUNAR: nađi najveću razmeru (cqw po cm) pri kojoj sve slike sale staju u širinu zida,
+     a natpis ispod najviše slike staje iznad poda. Sve slike dele istu razmeru = prave veličine. */
+  function crtajZid() {
+    var sl = Z.uZbirci(zbirke[sala].slug), RAZ = 3, NATPIS_W = 11, s = 0.15;
+    function sirine(k) { return sl.map(function (x) { return Math.max(x.sirina * k, NATPIS_W); }); }
+    for (; s > 0.05; s -= 0.002) {
+      var ukupno = sirine(s).reduce(function (a, b) { return a + b; }, 0) + RAZ * (sl.length - 1);
+      var visina = Math.max.apply(null, sl.map(function (x) { return x.visina; }));
+      if (ukupno <= 92 && (OCI_CM - visina / 2) * s >= 6.5 && POD - (OCI_CM + visina / 2) * s >= 8) break;
+    }
+    var sw = sirine(s), x = (100 - (sw.reduce(function (a, b) { return a + b; }, 0) + RAZ * (sl.length - 1))) / 2, html = '', svetla = [];
+    sl.forEach(function (p, i) {
+      var w = p.sirina * s, h = p.visina * s, cx = x + sw[i] / 2, cy = POD - OCI_CM * s;
+      html += '<button type="button" class="zs" data-i="' + i + '" aria-label="' + p.naziv + '" style="left:' + (cx - w / 2) + 'cqw;top:' + (cy - h / 2) + 'cqw;width:' + w + 'cqw;height:' + h + 'cqw"><img src="' + Z.foto(p, 'v') + '" alt=""></button>';
+      html += '<div class="natpis" style="left:' + (cx - NATPIS_W / 2) + 'cqw;top:' + (cy + h / 2 + 1.4) + 'cqw">' + natpis(p) + '</div>';
+      svetla.push('radial-gradient(ellipse ' + (sw[i] * 0.9) + 'cqw 70% at ' + cx + 'cqw 0,rgba(255,248,228,.8),transparent 72%)');
+      x += sw[i] + RAZ;
+    });
+    // klupa u istoj razmeri, na sredini sale, ispred zida
+    var kw = KLUPA.w * s, kh = 6 * s;
+    html += '<div class="klupa" style="--noge:' + (KLUPA.h * s - kh) + 'cqw;left:' + (50 - kw / 2) + 'cqw;top:' + (POD + 3.2 - KLUPA.h * s + kh) + 'cqw;width:' + kw + 'cqw;height:' + kh + 'cqw"></div>';
+    document.getElementById('postavka').innerHTML = html;
+    document.getElementById('zid').style.setProperty('--reflektori', svetla.join(','));
+    document.getElementById('sala').textContent = 'Sala ' + (sala + 1) + ': ' + zbirke[sala].naziv;
+    document.getElementById('br').textContent = (sala + 1) + ' / ' + zbirke.length;
+    document.querySelectorAll('#postavka .zs').forEach(function (b) { b.onclick = function () { Z.otvoriSliku(sl[+b.dataset.i]); }; });
+  }
+
+  /* TELEFON: jedna slika po slajdu; ista razmera za celu salu, pa se i ovde vidi koja je veća. */
+  function crtajTel() {
+    var sl = Z.uZbirci(zbirke[sala].slug);
+    var k = Math.min.apply(null, sl.map(function (p) { return Math.min(78 / p.sirina, 62 / p.visina); }));
+    var POD_T = 125 * 0.87;
+    document.getElementById('vrpca').innerHTML = sl.map(function (p, i) {
+      var w = p.sirina * k, h = p.visina * k, cy = POD_T - 26 - h / 2 - 14;
+      return '<div class="slajd"><button type="button" class="zs" data-i="' + i + '" aria-label="' + p.naziv + '" style="left:' + (50 - w / 2) + 'cqw;top:' + (cy - h / 2) + 'cqw;width:' + w + 'cqw;height:' + h + 'cqw"><img src="' + Z.foto(p, 'v') + '" alt="" loading="lazy"></button>' +
+        '<div class="natpis" style="top:' + (cy + h / 2 + 4) + 'cqw">' + natpis(p) + '</div><div class="pod"></div></div>';
+    }).join('');
+    document.getElementById('vrpca').scrollLeft = 0;
+    document.getElementById('sala-t').textContent = 'Sala ' + (sala + 1) + ': ' + zbirke[sala].naziv;
+    document.querySelectorAll('#vrpca .zs').forEach(function (b) { b.onclick = function () { Z.otvoriSliku(sl[+b.dataset.i]); }; });
+    document.querySelectorAll('#tel-sale button').forEach(function (b, i) { b.setAttribute('aria-pressed', i === sala); });
+    poz();
+  }
+  function poz() {
+    var v = document.getElementById('vrpca'), n = v.children.length;
+    var i = Math.round(v.scrollLeft / Math.max(1, v.clientWidth));
+    document.getElementById('poz').textContent = (i + 1) + ' / ' + n;
+  }
+  document.getElementById('vrpca').addEventListener('scroll', poz, { passive: true });
+  document.getElementById('tel-sale').innerHTML = zbirke.map(function (z, i) { return '<button type="button">' + (i + 1) + ' · ' + z.naziv + '</button>'; }).join('');
+  document.querySelectorAll('#tel-sale button').forEach(function (b, i) { b.onclick = function () { sala = i; crtajSve(); }; });
+
+  function crtajSve() { crtajZid(); crtajTel(); }
+  document.getElementById('pret').onclick = function () { sala = (sala + zbirke.length - 1) % zbirke.length; crtajSve(); };
+  document.getElementById('sled').onclick = function () { sala = (sala + 1) % zbirke.length; crtajSve(); };
+  crtajSve();
+})();
+</script>
+</body>
+</html>

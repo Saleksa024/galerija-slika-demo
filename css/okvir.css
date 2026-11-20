@@ -1,0 +1,21 @@
+/* ===== Traka demo-a iznad svakog izgleda =====
+   ŠTA: „← Svi izgledi“, broj i ime izgleda, strelice za prethodni/sledeći, „Prikaz za telefon“.
+   ZAŠTO: ko gleda demo, lako prolazi kroz svih 5 izgleda. Traka NIJE deo dizajna sajta,
+   zato je neutralna (sistemski font, tamno siva). */
+*{box-sizing:border-box}
+body{margin:0}
+.demo-traka{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#17181b;color:#ddd;
+  font:500 13px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;border-bottom:1px solid #2b2c30;position:relative;z-index:50}
+.demo-traka a{color:#ddd;text-decoration:none;padding:7px 10px;border-radius:7px;border:1px solid #34353b;white-space:nowrap}
+.demo-traka a:hover{border-color:#c9a45c;color:#fff}
+.demo-traka .ime{flex:1;min-width:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#b8b8bd}
+.demo-traka .ime b{color:#e0bd6e;font-weight:700;margin-right:4px}
+@media (max-width:760px){
+  .demo-traka{font-size:12px;padding:7px 8px;gap:6px}
+  .demo-traka .dugo,.demo-traka .tel{display:none}
+  .demo-traka a{padding:6px 9px}
+}
+.u-okviru .demo-traka{display:none}
+/* Napomena na dnu svakog izgleda: šta je u demo-u primer, a šta radi */
+.demo-napomena{background:#17181b;color:#a9aab0;font:13px/1.5 system-ui,sans-serif;padding:14px 16px;text-align:center}
+.demo-napomena b{color:#ddd}

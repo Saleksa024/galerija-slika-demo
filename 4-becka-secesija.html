@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>4 · Bečka secesija — Atelje Lumen (pregled izgleda)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Poiret+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/okvir.css">
+<link rel="stylesheet" href="css/soba.css">
+<style>
+/* ===== Izgled 4: Bečka secesija — Beč oko 1900. =====
+   Krem, crno i zlato, šare od kvadratića, slova kao na starim plakatima, slike u zlatnim ramovima.
+   Klasična mreža slika (i na telefonu), bez posebnih trikova: karakter daju boje, slova i ramovi. */
+.bsc{--krem:#f1ead6;--zlato:#b08d3c;--crna:#1a1a1a;background:var(--krem);color:var(--crna);font-family:"Cormorant Garamond",Georgia,serif;font-size:19px;min-height:100vh;
+  --d-bg:#f1ead6;--d-ink:#1a1a1a;--d-acc:#1a1a1a;--d-font:"Cormorant Garamond",Georgia,serif}
+.plakat{font-family:"Poiret One",sans-serif}
+/* traka od kvadratića (šahovnica), gore i dole */
+.traka{height:18px;background:repeating-conic-gradient(var(--crna) 0 25%,var(--krem) 0 50%) 0 0/18px 18px}
+.omot{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,56px)}
+.hdr{display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:2px solid var(--zlato);padding:28px 0 16px}
+.hdr .logo{font-family:"Poiret One",sans-serif;font-size:32px;letter-spacing:.35em}
+.hdr nav{display:flex;gap:28px;font-size:17px;letter-spacing:.12em;text-transform:uppercase}
+.meni{display:none;font:inherit;background:none;border:2px solid var(--crna);width:42px;height:42px;font-size:20px;cursor:pointer}
+/* početni deo: tekst | slika u zlatnom ramu | spisak sa strane */
+.hero{display:grid;grid-template-columns:1fr 1fr .72fr;gap:44px;align-items:center;padding:56px 0 64px}
+.eyebrow{font-family:"Poiret One",sans-serif;letter-spacing:.3em;font-size:16px;color:#8a6d2b;margin:0}
+.hero h1{font-size:clamp(40px,4.6vw,62px);line-height:1.02;font-weight:500;margin:14px 0 18px}
+.hero p{font-size:21px;line-height:1.4;margin:0 0 26px;color:#3a352b}
+.dugme{display:inline-block;background:var(--crna);color:#e3c77a;font-family:"Poiret One",sans-serif;letter-spacing:.25em;font-size:15px;padding:15px 28px;border:2px solid var(--zlato);outline:2px solid var(--crna);outline-offset:4px;cursor:pointer;text-decoration:none}
+/* zlatni ram: zlatni prelaz + crna unutrašnja linija */
+.ram{display:block;padding:14px;background:linear-gradient(135deg,#d9b864,#a07f2e 45%,#e6cc85 70%,#9a7a2c);box-shadow:0 14px 28px rgba(0,0,0,.3);border:0;cursor:pointer;width:100%}
+.ram img{display:block;width:100%;height:100%;object-fit:cover;outline:4px solid var(--crna)}
+.potpis{text-align:center;font-size:18px;margin:16px 0 0}
+.potpis b{font-weight:600}.potpis span{color:#8a6d2b}
+.strana{display:flex;flex-direction:column;gap:22px}
+.strana button{display:flex;gap:14px;align-items:center;text-align:left;font:inherit;font-size:17px;line-height:1.25;background:none;border:0;padding:0;cursor:pointer;color:inherit}
+.strana .m{width:92px;aspect-ratio:1;flex:none;border:6px solid var(--zlato);outline:2px solid var(--crna);background:center/cover}
+.tacka{display:inline-block;width:.6em;height:.6em;border-radius:50%;background:#c1121f;margin-right:.35em}
+/* zbirka: naslov sa ornamentom, mreža zlatnih ramova */
+.zb{padding:30px 0 10px}
+.zb h2{display:flex;align-items:center;gap:18px;font-family:"Poiret One",sans-serif;font-weight:400;font-size:30px;letter-spacing:.18em;text-transform:uppercase;margin:0 0 6px}
+.zb h2::before,.zb h2::after{content:"";height:10px;flex:1;background:repeating-conic-gradient(var(--zlato) 0 25%,transparent 0 50%) 0 0/10px 10px}
+.zb .opis{text-align:center;color:#5a5243;margin:0 0 28px;font-style:italic}
+.mreza{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:36px 32px;align-items:end;margin-bottom:40px}
+.mreza .ram{padding:10px}
+.mreza .ram img{outline-width:3px}
+.mreza figcaption{text-align:center;font-size:17px;line-height:1.3;margin-top:12px}
+.mreza figcaption b{display:block;font-size:19px;font-weight:600}
+.mreza figcaption span{color:#8a6d2b}
+.foot{text-align:center;padding:26px 16px 30px;font-size:16px;letter-spacing:.08em;border-top:2px solid var(--zlato)}
+@media (max-width:1000px){.hero{grid-template-columns:1fr 1fr}.strana{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}}
+@media (max-width:760px){
+  .bsc{font-size:17px}
+  .traka{height:12px;background-size:12px 12px}
+  .hdr{padding:18px 0 12px}
+  .hdr .logo{font-size:24px;letter-spacing:.3em}
+  .hdr nav{display:none}
+  .meni{display:block}
+  .hero{grid-template-columns:1fr;gap:26px;padding:30px 0 36px}
+  .hero p{font-size:19px}
+  .strana{flex-direction:column}
+  .zb h2{font-size:22px;letter-spacing:.12em}
+  .mreza{grid-template-columns:1fr 1fr;gap:26px 16px}
+  .mreza .ram{padding:6px}
+  .mreza figcaption{font-size:15px}
+  .mreza figcaption b{font-size:16px}
+}
+</style>
+</head>
+<body>
+<div class="demo-traka">
+  <a href="index.html">← Svi<span class="dugo"> izgledi</span></a>
+  <span class="ime"><b>4/5</b> Bečka secesija</span>
+  <a class="tel" href="telefon.html?p=4">Prikaz za telefon</a>
+  <a href="3-salonski-zid.html" title="Prethodni izgled">‹</a>
+  <a href="5-paleta.html" title="Sledeći izgled">›</a>
+</div>
+
+<div class="bsc" data-tema>
+  <div class="traka"></div>
+  <div class="omot">
+    <header class="hdr"><span class="logo">LUMEN</span><nav><span>Zbirka</span><span>Atelje</span><span>Narudžbine</span><span>Korpa</span></nav><button class="meni" aria-label="Meni">☰</button></header>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">GALERIJA · ORIGINALI</p>
+        <h1>Svaka slika je jedna jedina.</h1>
+        <p>Ručno slikano, potpisano, uz sertifikat autentičnosti. Šaljemo uramljeno i osigurano.</p>
+        <a class="dugme" href="#zbirka">POGLEDAJ ZBIRKU</a>
+      </div>
+      <div><button type="button" class="ram" id="glavna"></button><p class="potpis" id="potpis"></p></div>
+      <div class="strana" id="strana"></div>
+    </section>
+    <div id="zbirka"></div>
+  </div>
+  <footer class="foot plakat">LUMEN · ATELJE U BEČU · IMPRESSUM · USLOVI · PRIVATNOST</footer>
+  <div class="traka"></div>
+</div>
+<p class="demo-napomena">Pregled izgleda. <b>Atelje Lumen i slike su izmišljeni</b> (slike je nacrtao program), cene su primer. Kupovina i admin rade u živoj verziji.</p>
+
+<script src="js/podaci.js"></script>
+<script src="js/zajednicko.js"></script>
+<script>
+(function () {
+  var sve = Z.G.slike;
+  function po(slug) { return sve.filter(function (s) { return s.slug === slug; })[0]; }
+  function cenaIli(s) { return s.prodato ? '<span class="tacka"></span>Prodato' : Z.cena(s.cena); }
+  // Istaknuta slika: Zlatna jesen (kvadrat, kao na skici); sa strane tri druge, od toga jedna prodata.
+  var glavna = po('goldener-herbst') || sve[0];
+  var prodata = sve.filter(function (s) { return s.prodato; })[0];
+  var strana = [po('mohnfeld'), prodata, po('garten-im-mai')].filter(Boolean);
+
+  var g = document.getElementById('glavna');
+  g.style.aspectRatio = glavna.sirina + '/' + glavna.visina;
+  g.innerHTML = '<img src="' + Z.foto(glavna, 'v') + '" alt="' + glavna.naziv + '">';
+  g.onclick = function () { Z.otvoriSliku(glavna); };
+  document.getElementById('potpis').innerHTML = '<b>' + glavna.naziv + '</b> · ' + glavna.tehnika.toLowerCase() + ', ' + Z.mere(glavna) + ' · <span>' + cenaIli(glavna) + '</span>';
+  document.getElementById('strana').innerHTML = strana.map(function (s, i) {
+    return '<button type="button" data-i="' + i + '"><span class="m" style="background-image:url(' + Z.foto(s, 'm') + ')"></span><span><b>' + s.naziv + '</b><br>' + cenaIli(s) + '</span></button>';
+  }).join('');
+  document.querySelectorAll('#strana button').forEach(function (b) { b.onclick = function () { Z.otvoriSliku(strana[+b.dataset.i]); }; });
+
+  // Zbirka: svaka zbirka ima naslov sa ornamentom i mrežu slika u zlatnim ramovima (odnos strana pravi).
+  document.getElementById('zbirka').innerHTML = Z.G.zbirke.map(function (z) {
+    return '<section class="zb"><h2>' + z.naziv + '</h2><p class="opis">' + z.opis + '</p><div class="mreza">' +
+      Z.uZbirci(z.slug).map(function (s) {
+        return '<figure style="margin:0"><button type="button" class="ram" data-s="' + s.slug + '" style="aspect-ratio:' + s.sirina + '/' + s.visina + '"><img src="' + Z.foto(s, 'm') + '" alt="' + s.naziv + '" loading="lazy"></button>' +
+          '<figcaption><b>' + s.naziv + '</b>' + Z.mere(s) + ' · <span>' + cenaIli(s) + '</span></figcaption></figure>';
+      }).join('') + '</div></section>';
+  }).join('');
+  document.querySelectorAll('#zbirka .ram').forEach(function (b) { b.onclick = function () { Z.otvoriSliku(po(b.dataset.s)); }; });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Prikaz za telefon — Atelje Lumen, izgledi sajta</title>
+<style>
+/* ===== Prikaz za telefon na računaru =====
+   ŠTA: predlog se otvara u okviru „telefona“ širokom 390 px (kao iPhone 14 ili sličan Android).
+   ZAŠTO u iframe-u: stranica unutra zaista „misli“ da je ekran širok 390 px, pa se uključuju
+   ista pravila za telefon kao na pravom telefonu (nije samo sužena slika). */
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:#1c1d20;color:#ddd;font:500 13px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column}
+.traka{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;padding:10px 12px;background:#111214;border-bottom:1px solid #2b2c30}
+.traka a{color:#ddd;text-decoration:none;padding:7px 11px;border-radius:7px;border:1px solid #33343a;white-space:nowrap}
+.traka a:hover{border-color:#c9a45c;color:#fff}
+.traka a.on{background:#c9a45c;border-color:#c9a45c;color:#111}
+.traka .razmak{width:16px}
+.scena{flex:1;display:flex;align-items:flex-start;justify-content:center;padding:18px 0;overflow:hidden}
+/* Okvir telefona: 390×844 unutra + 12 px ivice. Ako prozor nije dovoljno visok, ceo telefon se umanjuje (JS ispod). */
+.telefon{width:414px;height:868px;border:12px solid #050506;border-radius:52px;background:#000;box-shadow:0 0 0 2px #3a3b40,0 30px 80px rgba(0,0,0,.6);overflow:hidden;transform-origin:top center;position:relative}
+.telefon::before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:110px;height:30px;border-radius:20px;background:#050506;z-index:2}
+.telefon iframe{display:block;width:390px;height:844px;border:0;border-radius:40px;background:#fff}
+</style>
+</head>
+<body>
+<div class="traka" id="traka">
+  <a href="index.html">← Svi izgledi</a>
+  <span class="razmak"></span>
+  <!-- dugmad 1–7 se dopisuju iz JS-a -->
+</div>
+<div class="scena"><div class="telefon" id="telefon"><iframe id="ekran" title="Predlog na telefonu"></iframe></div></div>
+
+<script>
+/* Spisak izgleda: broj → fajl. Primaju se SAMO ovi fajlovi, pa se preko adrese ne može ubaciti tuđa stranica. */
+var PREDLOZI = {
+  1: ['1-becki-stan.html', 'Bečki stan'],
+  2: ['2-izlozbeni-zid.html', 'Izložbeni zid'],
+  3: ['3-salonski-zid.html', 'Salonski zid'],
+  4: ['4-becka-secesija.html', 'Bečka secesija'],
+  5: ['5-paleta.html', 'Paleta']
+};
+var p = new URLSearchParams(location.search).get('p');
+if (!PREDLOZI[p]) p = '1';
+document.getElementById('ekran').src = PREDLOZI[p][0];
+document.title = p + ' · ' + PREDLOZI[p][1] + ' — prikaz za telefon';
+
+var traka = document.getElementById('traka');
+Object.keys(PREDLOZI).forEach(function (k) {
+  var a = document.createElement('a');
+  a.href = 'telefon.html?p=' + k; a.textContent = k; a.title = PREDLOZI[k][1];
+  if (k === p) a.className = 'on';
+  traka.appendChild(a);
+});
+var r = document.createElement('span'); r.className = 'razmak'; traka.appendChild(r);
+var ceo = document.createElement('a'); ceo.href = PREDLOZI[p][0]; ceo.textContent = 'Otvori na celom ekranu'; traka.appendChild(ceo);
+
+/* Umanji telefon da stane u visinu prozora (ali nikad ne uvećavaj preko prave veličine). */
+function uklopi() {
+  var t = document.getElementById('telefon');
+  var slobodno = window.innerHeight - traka.offsetHeight - 36;
+  var k = Math.min(1, slobodno / 868);
+  t.style.transform = 'scale(' + k + ')';
+  t.style.marginBottom = (-868 * (1 - k)) + 'px';
+}
+window.addEventListener('resize', uklopi); uklopi();
+</script>
+</body>
+</html>

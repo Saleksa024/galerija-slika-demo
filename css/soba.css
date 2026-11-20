@@ -1,0 +1,107 @@
+/* =====================================================================
+   soba.css — bečka soba sa slikom U PRAVOJ RAZMERI (prepis src/components/RoomScene iz M1)
+   Mere su u cqw = 1% širine okvira (.soba-okvir). Položaje računa Z.rasporedSobe (js/zajednicko.js)
+   i upisuje ih u CSS promenljive: bez "-n" za širok ekran, sa "-n" za uzak (telefon, ispod 700 px).
+   Koriste je Bečki stan (glavni prikaz) i prozor „Pogledaj u sobi“ u svim ostalim izgledima.
+   ===================================================================== */
+.soba-okvir{container-type:inline-size;width:100%}
+.soba{--wall:#d3d9cf;position:relative;width:100%;height:var(--scene-h);overflow:hidden;background:var(--wall);transition:background-color .5s ease}
+.soba[data-soba="spavaca"]{--wall:#c9d3db}
+.soba[data-soba="trpezarija"]{--wall:#d9d3cb}
+/* štukatura ispod plafona */
+.s-stuk{position:absolute;inset:0 0 auto 0;height:var(--cornice);
+  background:linear-gradient(180deg,#f5f5f1 0 34%,#e2e2db 34% 40%,#f5f5f1 40% 56%,#d8d8d0 56% 61%,#f1f1ec 61% 84%,rgba(0,0,0,.13) 84% 86%,transparent 86%)}
+/* visok dvokrilni prozor i svetlo koje pada iz njega */
+.s-prozor{position:absolute;left:var(--win-l);bottom:var(--win-b);width:var(--win-w);height:var(--win-h);border:.8cqw solid #f6f6f2;box-shadow:0 .3cqw .9cqw rgba(0,0,0,.12);
+  background:linear-gradient(90deg,transparent calc(50% - .25cqw),#f6f6f2 calc(50% - .25cqw) calc(50% + .25cqw),transparent 0),
+    linear-gradient(180deg,transparent 31%,#f6f6f2 31% calc(31% + .5cqw),transparent 0),linear-gradient(180deg,#cfe1ec,#f2f6f8 72%,#e5ecee)}
+.s-zrak{position:absolute;left:calc(var(--win-l) + var(--win-w));bottom:0;width:44cqw;height:calc(var(--win-b) + var(--win-h));pointer-events:none;
+  background:linear-gradient(100deg,rgba(255,255,248,.42),rgba(255,255,248,0) 72%);clip-path:polygon(0 0,14% 0,100% 100%,24% 100%)}
+/* parket "na mađarski vez" u perspektivi */
+.s-pod{position:absolute;inset:auto 0 0 0;height:var(--floor);overflow:hidden;background:#a77b4e}
+.s-pod i{position:absolute;left:-70%;right:-70%;bottom:0;height:48cqw;transform-origin:50% 100%;transform:perspective(40cqw) rotateX(60deg);
+  background:linear-gradient(135deg,#9b6f45 25%,transparent 25%) -2.5cqw 0/5cqw 5cqw,linear-gradient(225deg,#9b6f45 25%,transparent 25%) -2.5cqw 0/5cqw 5cqw,
+    linear-gradient(315deg,#b98c5c 25%,transparent 25%) 0 0/5cqw 5cqw,linear-gradient(45deg,#b98c5c 25%,transparent 25%) 0 0/5cqw 5cqw,#ad8253}
+.s-pod::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,25,10,.35),transparent 45%)}
+.s-lajsna{position:absolute;left:0;right:0;bottom:var(--floor);height:1.3cqw;background:#f3f3ee;box-shadow:0 -.12cqw 0 rgba(0,0,0,.06)}
+/* nameštaj: vidi se samo onaj iz izabrane sobe; delovi su u % kutije nameštaja */
+.s-nam{position:absolute;display:none;left:var(--f-l);bottom:var(--f-b);width:var(--f-w);height:var(--f-h)}
+.s-nam>span{position:absolute;display:block}
+.s-nam::after{content:"";position:absolute;left:-4%;right:-4%;bottom:-1.2cqw;height:2.4cqw;background:radial-gradient(ellipse at center,rgba(30,20,10,.35),transparent 70%);z-index:-1}
+.soba[data-soba="dnevna"] .s-sofa,.soba[data-soba="spavaca"] .s-krevet,.soba[data-soba="trpezarija"] .s-komoda{display:block}
+.s-sofa .back{left:6.5%;right:6.5%;top:0;height:56%;background:#264c53;border-radius:1.3cqw 1.3cqw .4cqw .4cqw;box-shadow:inset 0 -.8cqw 1.2cqw rgba(0,0,0,.22)}
+.s-sofa .seat{left:6.5%;right:6.5%;top:49%;height:31%;background:#2f5b62;border-radius:.7cqw;box-shadow:inset 0 .4cqw .6cqw rgba(255,255,255,.08)}
+.s-sofa .arm{top:23.6%;width:9.4%;height:58%;background:#22454b;border-radius:1.3cqw .9cqw .4cqw .4cqw}
+.s-nam .l{left:0}.s-nam .r{right:0}
+.s-nam .leg{bottom:0;width:2%;height:20%;background:#3b2a1c}
+.s-nam .leg.l{left:8%}.s-nam .leg.r{right:8%;left:auto}
+.s-krevet .head{left:16.7%;width:66.6%;top:0;height:100%;background:#8f8079;border-radius:.8cqw .8cqw 0 0;box-shadow:inset 0 0 0 .5cqw rgba(255,255,255,.07)}
+.s-krevet .pil{top:41%;width:28%;height:25%;background:#f7f6f2;border-radius:1cqw;box-shadow:0 .3cqw .5cqw rgba(0,0,0,.12)}
+.s-krevet .pil.l{left:20%}.s-krevet .pil.r{right:20%;left:auto}
+.s-krevet .duvet{left:14%;width:72%;bottom:0;height:42%;background:#efeee9;border-radius:.5cqw .5cqw 0 0;box-shadow:inset 0 .6cqw 0 #e2e1da}
+.s-krevet .ns{bottom:0;width:13.3%;height:53%;background:#6a4a30;border-radius:.2cqw}
+.s-komoda .body{inset:0 0 12% 0;border-radius:.2cqw;background:linear-gradient(90deg,transparent 33%,rgba(0,0,0,.25) 33% calc(33% + .15cqw),transparent 0 66.5%,rgba(0,0,0,.25) 66.5% calc(66.5% + .15cqw),transparent 0),linear-gradient(180deg,#6e4a2f,#573821);box-shadow:inset 0 .5cqw 0 #7c5739}
+.s-komoda .vase{right:2.3%;top:-39%;width:11.5%;height:39%;background:#3d6b66;border-radius:45% 45% 30% 30%/60% 60% 25% 25%}
+.s-komoda .leg{height:12%;width:2.5%}
+/* slika na zidu: tanka tamna ivica = bok platna; senka = slika je malo odmaknuta od zida */
+.s-slika{position:absolute;left:var(--art-l);bottom:var(--art-b);width:var(--art-w);height:var(--art-h);outline:.25cqw solid #3a2f25;box-shadow:0 .9cqw 1.8cqw rgba(0,0,0,.28);transition:left .4s,bottom .4s,width .4s,height .4s}
+.s-slika.uramljena{outline:.7cqw solid #b08d57;box-shadow:0 0 0 .9cqw #8c6a3a,0 1.2cqw 2.2cqw rgba(0,0,0,.32)}
+.s-slika img{display:block;width:100%;height:100%;object-fit:cover}
+/* kota sa merom iznad slike */
+.s-kota{position:absolute;left:0;right:0;bottom:calc(100% + 1.4cqw);text-align:center;font:max(11px,.95cqw)/1 system-ui,sans-serif;color:#4a4f50;white-space:nowrap}
+.s-kota::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid #6b7071}
+.s-kota span{position:relative;background:var(--wall);padding:0 .6cqw;transition:background-color .5s}
+@media (prefers-reduced-motion:reduce){.soba,.s-slika,.s-kota span{transition:none}}
+/* uzak okvir (telefon): uži isečak zida, pa je slika veća; prozor se ne vidi */
+@container (max-width:700px){
+  .soba{height:var(--scene-h-n)}
+  .s-slika{left:var(--art-l-n);bottom:var(--art-b-n);width:var(--art-w-n);height:var(--art-h-n)}
+  .s-nam{left:var(--f-l-n);bottom:var(--f-b-n);width:var(--f-w-n);height:var(--f-h-n)}
+  .s-pod{height:var(--floor-n)}
+  .s-lajsna{bottom:var(--floor-n)}
+  .s-stuk{height:var(--cornice-n)}
+  .s-prozor,.s-zrak{display:none}
+}
+/* dugmad za izbor sobe (pilule) */
+.sobe-izbor{display:flex;flex-wrap:wrap;gap:.5rem}
+.sobe-izbor button{font:inherit;font-size:.9rem;color:inherit;background:none;border:1px solid currentColor;border-radius:999px;padding:.35rem .95rem;cursor:pointer;opacity:.8}
+.sobe-izbor button[aria-pressed="true"]{background:#23282a;border-color:#23282a;color:#f5f5f1;opacity:1}
+
+/* =====================================================================
+   Prozor sa slikom (dijalog): fotografija ili „Pogledaj u sobi“, podaci, cena, kupovina.
+   Boje i font prozora preuzima izgled preko promenljivih --d-bg, --d-ink, --d-font, --d-acc.
+   ===================================================================== */
+.dlg{border:0;padding:0;width:min(1100px,94vw);max-height:92vh;background:var(--d-bg,#f5f5f1);color:var(--d-ink,#23282a);font-family:var(--d-font,system-ui,sans-serif);border-radius:6px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.dlg::backdrop{background:rgba(10,10,12,.62)}
+.dlg-x{position:absolute;right:10px;top:8px;z-index:2;width:40px;height:40px;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.dlg-mreza{display:grid;grid-template-columns:1.45fr 1fr}
+.dlg-vis{background:#e9e6df;display:flex;align-items:center;justify-content:center;min-height:300px}
+.dlg-vis .foto{max-width:100%;max-height:78vh;display:block;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.dlg-vis .soba-okvir{align-self:center;width:100%}
+/* „hidden“ mora da pobedi display iz pravila iznad (inače se vide i fotografija i soba) */
+.dlg [hidden]{display:none !important}
+.dlg-info{padding:28px 26px 24px;overflow:auto;max-height:92vh}
+.dlg-info .zb{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;opacity:.7;margin:0 0 .4rem}
+.dlg-info h2{font-size:1.9rem;line-height:1.1;margin:0 0 .6rem;font-weight:500}
+.dlg-info .meta{opacity:.85;line-height:1.5;margin:0}
+.dlg-info .opis{line-height:1.55;margin:.9rem 0 0;opacity:.9}
+.dlg-info .cena{font-size:1.6rem;font-weight:600;margin:1rem 0 .1rem}
+.dlg-info .mala{font-size:.85rem;opacity:.75;margin:0}
+.dlg-info .prodato{display:flex;gap:.5rem;align-items:center;font-weight:600;margin:1rem 0 0}
+.tacka{display:inline-block;width:.7rem;height:.7rem;border-radius:50%;background:#c1121f;flex:none}
+.dlg-kupi{display:inline-block;margin-top:1rem;background:var(--d-acc,#23282a);color:var(--d-bg,#f5f5f1);border:0;font:600 1rem var(--d-font,system-ui);padding:.8rem 1.6rem;border-radius:4px;cursor:pointer}
+.dlg-poruka{font-size:.85rem;margin:.6rem 0 0;padding:.6rem .8rem;border-left:3px solid var(--d-acc,#23282a);background:rgba(0,0,0,.05);display:none}
+.dlg-poruka.vidi{display:block}
+.dlg-pogled{display:flex;gap:.5rem;margin:1.3rem 0 .7rem}
+.dlg-pogled button{font:inherit;font-size:.9rem;color:inherit;background:none;border:1px solid currentColor;border-radius:999px;padding:.4rem 1rem;cursor:pointer;opacity:.75}
+.dlg-pogled button[aria-pressed="true"]{background:var(--d-acc,#23282a);border-color:var(--d-acc,#23282a);color:var(--d-bg,#f5f5f1);opacity:1}
+.dlg .sobe-izbor{display:none}
+.dlg.u-sobi .sobe-izbor{display:flex}
+@media (max-width:760px){
+  .dlg{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;margin:0}
+  .dlg-mreza{grid-template-columns:1fr}
+  .dlg-vis{min-height:0}
+  .dlg-vis .foto{max-height:55vh}
+  .dlg-info{max-height:none;padding:20px 18px 28px}
+  .dlg-info h2{font-size:1.6rem}
+}

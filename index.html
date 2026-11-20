@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sajt galerije slika — pet izgleda (pregled)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Hanken+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ===== Početna demo-a: spisak 5 izgleda sa sličicom, kratkim opisom i linkovima =====
+   Namenjena ljudima kojima se demo šalje na mišljenje: kratko i bez tehničkih izraza. */
+*{box-sizing:border-box}
+body{margin:0;background:#f3f0ea;color:#23231f;font-family:"Hanken Grotesk",system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+.omot{max-width:1180px;margin:0 auto;padding:40px 24px 60px}
+.mali{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#7a7466;margin:0}
+h1{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:46px;line-height:1.05;margin:14px 0 14px}
+.uvod{max-width:780px;color:#4c4a43;font-size:17px;line-height:1.6;margin:0}
+.napomena{margin:22px 0 0;max-width:780px;background:#fffdf8;border:1px solid #e3ddd0;border-left:3px solid #b08d3c;border-radius:8px;padding:14px 16px;color:#4c4a43;font-size:15px;line-height:1.55}
+.mreza{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:34px}
+.k{background:#fffdf8;border:1px solid #e3ddd0;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+.k:hover{border-color:#b08d3c;transform:translateY(-2px)}
+.k .sl{display:block;aspect-ratio:16/10;background:#ddd center top/cover no-repeat;border-bottom:1px solid #e3ddd0;position:relative}
+.k .br{position:absolute;left:12px;top:12px;background:#23231f;color:#f3e3b8;font:600 14px "Hanken Grotesk",sans-serif;border-radius:999px;min-width:30px;height:30px;display:grid;place-items:center;padding:0 9px}
+.k .tx{padding:16px 16px 18px;display:flex;flex-direction:column;flex:1}
+.k b{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:23px}
+.k p{color:#5d5a51;font-size:14.5px;line-height:1.5;margin:6px 0 14px;flex:1}
+.k .dug{display:flex;gap:8px;flex-wrap:wrap}
+.k .dug a{padding:9px 14px;border-radius:999px;font-weight:600;font-size:13.5px;border:1px solid #cfc7b6}
+.k .dug a:first-child{background:#23231f;border-color:#23231f;color:#f7f2e6}
+.k .dug a:hover{border-color:#b08d3c}
+footer{margin-top:44px;color:#8a8577;font-size:12.5px}
+@media (max-width:1000px){.mreza{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){
+  .omot{padding:26px 16px 44px}
+  h1{font-size:33px}
+  .uvod{font-size:16px}
+  .mreza{grid-template-columns:1fr}
+  .k .dug a.tel{display:none}
+}
+</style>
+</head>
+<body>
+<div class="omot">
+  <p class="mali">Pregled izgleda · sajt galerije slika</p>
+  <h1>Kako da izgleda sajt galerije slika?</h1>
+  <p class="uvod">Sajt je za umetnika koji prodaje svoje originalne slike, sa kupovinom direktno na sajtu. Ovde je pet različitih izgleda istog sajta: iste slike i iste mogućnosti, samo drugi karakter. Pogledajte ih na telefonu i na računaru i javite koji vam se najviše dopada i zašto.</p>
+  <div class="napomena">Umetnik „Atelje Lumen“ i slike su izmišljeni: slike je nacrtao program. Cene su primer. Klik na bilo koju sliku je otvara sa cenom i dugmetom <b>„Pogledaj u sobi“</b>. Kupovina u ovom pregledu ne radi.</div>
+
+  <div class="mreza">
+    <div class="k"><a class="sl" href="1-becki-stan.html" style="background-image:url(slike/predlozi/1.jpg)"><span class="br">1</span></a><div class="tx"><b>Bečki stan</b><p>Slika visi u bečkom stanu iznad sofe, kreveta ili komode, u pravoj veličini. Kupac odmah vidi da li će slika stati kod njega.</p><div class="dug"><a href="1-becki-stan.html">Otvori</a><a class="tel" href="telefon.html?p=1">Prikaz za telefon</a></div></div></div>
+    <div class="k"><a class="sl" href="2-izlozbeni-zid.html" style="background-image:url(slike/predlozi/2.jpg)"><span class="br">2</span></a><div class="tx"><b>Izložbeni zid</b><p>Šetnja kroz galeriju: slike na zidu pod reflektorima, u pravim međusobnim veličinama. Svaka zbirka je jedna sala.</p><div class="dug"><a href="2-izlozbeni-zid.html">Otvori</a><a class="tel" href="telefon.html?p=2">Prikaz za telefon</a></div></div></div>
+    <div class="k"><a class="sl" href="3-salonski-zid.html" style="background-image:url(slike/predlozi/3.jpg)"><span class="br">3</span></a><div class="tx"><b>Salonski zid</b><p>Tamnozeleni muzejski zid, slike u raznim ramovima oko jedne velike. Klik osvetli sliku i otvori natpis sa cenom.</p><div class="dug"><a href="3-salonski-zid.html">Otvori</a><a class="tel" href="telefon.html?p=3">Prikaz za telefon</a></div></div></div>
+    <div class="k"><a class="sl" href="4-becka-secesija.html" style="background-image:url(slike/predlozi/4.jpg)"><span class="br">4</span></a><div class="tx"><b>Bečka secesija</b><p>Beč oko 1900: krem, crno i zlato, slova kao na starim plakatima i slike u zlatnim ramovima.</p><div class="dug"><a href="4-becka-secesija.html">Otvori</a><a class="tel" href="telefon.html?p=4">Prikaz za telefon</a></div></div></div>
+    <div class="k"><a class="sl" href="5-paleta.html" style="background-image:url(slike/predlozi/5.jpg)"><span class="br">5</span></a><div class="tx"><b>Paleta</b><p>Ceo sajt uzima boje izabrane slike. Slike se mogu tražiti i po boji, na primer uz boju svog nameštaja.</p><div class="dug"><a href="5-paleta.html">Otvori</a><a class="tel" href="telefon.html?p=5">Prikaz za telefon</a></div></div></div>
+  </div>
+  <footer>Pregled izgleda, novembar 2026 · samo za pregled, nije pravi sajt</footer>
+</div>
+</body>
+</html>
