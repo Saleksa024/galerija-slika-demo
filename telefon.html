@@ -29,7 +29,7 @@ body{background:#1c1d20;color:#ddd;font:500 13px/1.3 system-ui,-apple-system,"Se
 <div class="traka" id="traka">
   <a href="index.html">← Svi izgledi</a>
   <span class="razmak"></span>
-  <!-- dugmad 1–7 se dopisuju iz JS-a -->
+  <!-- dugmad 1-6 se dopisuju iz JS-a -->
 </div>
 <div class="scena"><div class="telefon" id="telefon"><iframe id="ekran" title="Predlog na telefonu"></iframe></div></div>
 
@@ -40,7 +40,8 @@ var PREDLOZI = {
   2: ['2-izlozbeni-zid.html', 'Izložbeni zid'],
   3: ['3-salonski-zid.html', 'Salonski zid'],
   4: ['4-becka-secesija.html', 'Bečka secesija'],
-  5: ['5-paleta.html', 'Paleta']
+  5: ['5-paleta.html', 'Paleta'],
+  6: ['6-pridji-blize.html', 'Priđi bliže']
 };
 var p = new URLSearchParams(location.search).get('p');
 if (!PREDLOZI[p]) p = '1';

@@ -1,6 +1,6 @@
 /* ===== Traka demo-a iznad svakog izgleda =====
    ŠTA: „← Svi izgledi“, broj i ime izgleda, strelice za prethodni/sledeći, „Prikaz za telefon“.
-   ZAŠTO: ko gleda demo, lako prolazi kroz svih 5 izgleda. Traka NIJE deo dizajna sajta,
+   ZAŠTO: ko gleda demo, lako prolazi kroz svih 6 izgleda. Traka NIJE deo dizajna sajta,
    zato je neutralna (sistemski font, tamno siva). */
 *{box-sizing:border-box}
 body{margin:0}
