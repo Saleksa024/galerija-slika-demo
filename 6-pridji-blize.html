@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
 <title>6 · Priđi bliže - Atelje Lumen (pregled izgleda)</title>
-<meta name="description" content="Originalna slika, viđena od jednog centimetra do zida u tvom stanu.">
+<meta name="description" content="Originalne slike u pravoj veličini: na zidu galerije, u sobi i sasvim izbliza.">
 <link rel="stylesheet" href="css/okvir.css">
 <link rel="stylesheet" href="css/pridji-blize.css">
-<!-- Izgled 6: Priđi bliže. Slika visi u sobi u Beču, a skrolom joj se prilazi sve do 1,5 cm od platna.
+<!-- Izgled 6: Priđi bliže. Zid sa svim slikama, pa izabrana slika u sobi u Beču, a skrolom joj se prilazi sve do 1,5 cm od platna.
      Kod je u scripts/demo/pridji-blize/ (tamo je i objašnjenje), a js/pridji-blize.js je njegov gotov rezultat: ne menjati ručno. -->
 <script>if (window.self !== window.top) document.documentElement.classList.add('u-okviru'); // u okviru telefona traka se sakriva</script>
 </head>
-<body>
+<body class="naZidu zidUI">
 <div class="demo-traka">
   <a href="index.html">← Svi<span class="dugo"> izgledi</span></a>
   <span class="ime"><b>6/6</b> Priđi bliže</span>
@@ -20,10 +20,23 @@
 </div>
 <canvas id="gl" aria-hidden="true"></canvas>
 <div id="priprema" aria-hidden="true"></div>
-<header class="vrh"><a href="#pocetak" class="atelje">Atelje Lumen</a><a href="#izbliza" class="dublje">Vidi sasvim izbliza</a><a href="#pocetak" class="nazad">Nazad u sobu</a></header>
+<header class="vrh"><a href="#" class="atelje">Atelje Lumen</a><button id="sve" class="uSobi">Sve slike</button><button id="kaoSpisak" class="uGaleriji"><span class="zid">Kao spisak</span><span class="lista">Na zidu</span></button><button id="dublje">Vidi sasvim izbliza</button><button id="nazad">Nazad u sobu</button></header>
+<!-- zid galerije: natpise i mesta za klik pravi program, po merama slika -->
+<section id="galerija" aria-label="Zid galerije">
+  <div class="naslov"><h1>Priđi bliže</h1><p>Sve slike su ovde u pravoj veličini. Izaberi jednu i vidi je u sobi.</p></div>
+  <div id="hod"><div id="staza"></div></div>
+  <div id="cedulje" aria-hidden="true"></div>
+</section>
+<section id="spisak" aria-label="Spisak slika"><h2>Sve slike</h2><p id="bez3d" hidden>Ovaj pregledač ne može da prikaže slike u 3D, pa su ovde kao spisak. Za zid i sobu probaj noviji Chrome, Edge, Firefox ili Safari.</p><ul id="redovi"></ul></section>
 <main>
-  <span id="pocetak"></span><span id="slika"></span><span id="izbliza"></span>
-  <section class="nat dom uvod da" data-od="945" data-do="5000"><h1>Priđi bliže</h1><p>Ovako slika visi u sobi u Beču. Skroluj i prilaziš joj, sve do jednog poteza četke.</p><a href="#slika" class="pridji">Priđi slici</a></section>
+  <section class="nat dom uvod" data-od="945" data-do="5000" aria-label="Izbor sobe">
+    <h2 id="gdeVisi"></h2>
+    <div class="kom">
+      <fieldset><legend>Soba</legend><div class="niz" id="sobe"><button data-soba="dnevna" aria-pressed="true">dnevna</button><button data-soba="spavaca" aria-pressed="false">spavaća</button></div></fieldset>
+      <fieldset><legend>Boja zida</legend><div class="niz boje" id="zidovi"><button data-boja="rgb(121,136,112)" aria-pressed="true" aria-label="žalfija"></button><button data-boja="rgb(186,181,168)" aria-pressed="false" aria-label="topla bela"></button><button data-boja="rgb(84,104,122)" aria-pressed="false" aria-label="plavosiva"></button><button data-boja="rgb(150,88,64)" aria-pressed="false" aria-label="terakota"></button></div></fieldset>
+    </div>
+    <button id="pridji" class="pridji">Priđi slici</button><span class="ili">ili skroluj</span>
+  </section>
   <section class="nat dom" data-od="835" data-do="935" aria-label="Svetlo u sobi">
     <div class="rez"><h2 id="sunceTekst"></h2><p id="savet"></p></div>
     <div class="kom">
@@ -31,13 +44,14 @@
       <fieldset><legend>Dan</legend><div class="niz" id="datumi"><button data-d="danas" aria-pressed="true">danas</button><button data-d="jun" aria-pressed="false">21. jun</button><button data-d="decembar" aria-pressed="false">21. decembar</button></div></fieldset>
       <div class="vreme"><label for="sat">Vreme u Beču <output id="satIspis" for="sat"></output></label><input type="range" id="sat" min="5" max="22" step="0.05"></div>
     </div>
-    <p class="sitno">Umetnik i slika su izmišljeni: sliku je potez po potez nacrtao program. Položaj sunca je stvaran.</p>
+    <p class="sitno">Umetnik i slike su izmišljeni: svaku je potez po potez nacrtao program. Položaj sunca je stvaran.</p>
   </section>
   <section class="nat" data-od="375" data-do="545"><h2>Pomeri lampu</h2><p><span class="zaMis">Miš</span><span class="zaPrst">Prst</span> je lampa. Pređi preko platna i svaki potez baca svoju senku.</p></section>
   <section class="nat" data-od="185" data-do="300"><h2>Ovo je boja</h2><p>Brda su potezi četke, a brazde su ostavile njene dlake. Na ekranu to obično ne vidiš.</p></section>
   <section class="nat kraj" data-od="-1" data-do="85"><h2 class="veliko">Sasvim blizu</h2><p>Centimetar i po od platna. Ova brda su potezi četke.</p></section>
 </main>
-<aside class="nat natpis da" data-od="640" data-do="5000" data-ido="40" aria-label="Podaci o slici"><p class="naziv">Veliki mak</p><p>Ulje na platnu, 100 × 70 cm</p><p class="opis">Makovi u Vajnfirtelu. Postoji samo ova jedna.</p><p class="cena">1.400 €</p><button id="kupi">Kupi sliku</button></aside>
+<aside class="nat natpis" data-od="640" data-do="5000" data-ido="40" aria-label="Podaci o slici" aria-live="polite"><h2 class="naziv" id="naziv"></h2><p id="mere"></p><p class="opis" id="opis"></p><p class="cena" id="cena"></p><button id="kupi">Kupi sliku</button></aside>
+<button id="prethodna" class="strelica" aria-label="Prethodna slika">‹</button><button id="sledeca" class="strelica" aria-label="Sledeća slika">›</button>
 <div id="merilo" aria-hidden="true"><i id="crta"></i><b id="duzina"></b><span id="odakle"></span></div>
 <noscript><p class="bezjs">Za ovu stranu treba uključen JavaScript.</p></noscript>
 <script src="js/pridji-blize.js"></script>
